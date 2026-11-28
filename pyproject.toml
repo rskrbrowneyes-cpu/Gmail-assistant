@@ -1,0 +1,30 @@
+[project]
+name = "gmail-assistant-worker"
+version = "0.1.0"
+description = "Assistant IA Gmail : résumé à la demande de la boîte de réception via Mistral Workflows."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "mistralai>=3.6.0",
+    "mistralai-workflows[mistralai]>=4.0.0",
+    "pydantic>=2.14.1",
+    "structlog>=24.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.0,<1.0.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "worker"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+pythonpath = ["src"]
